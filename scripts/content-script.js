@@ -57,7 +57,7 @@
       </div>
       <div class="` + feedback.id + `-wrapbutton">
         <div>
-          <image id="feedback-openoption" src="chrome://messenger/skin/icons/developer.svg" style="position:relative; top:5px; left:1px"/>
+          <image id="feedback-openoption" src="" style="width:16px; height:16px; position:relative; top:5px; left:1px"/>
           <input type="button" id="feedback-button-send""/>
         </div>
         <input type="button" id="feedback-button-close"/>
@@ -145,7 +145,9 @@
       document.getElementById("feedback-mailinfo1").value = browser.i18n.getMessage("feedback.mailinfo1");
       document.getElementById("feedback-mailinfo2").value = browser.i18n.getMessage("feedback.mailinfo2");
       document.getElementById("feedback-iconinfo").value = browser.i18n.getMessage("feedback.iconinfo");
-      document.getElementById("feedback-openoption").setAttribute("title", browser.i18n.getMessage("Options.options"));
+      let optionsIcon = document.getElementById("feedback-openoption");
+      optionsIcon.setAttribute("src", s.eid + "images/options.png");
+      optionsIcon.setAttribute("title", browser.i18n.getMessage("Options.options"));
       document.getElementById("feedback-button-send").value = browser.i18n.getMessage("feedback.button.send");
       document.getElementById("feedback-button-close").value = browser.i18n.getMessage("feedback.button.close");
     }
