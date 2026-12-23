@@ -14,5 +14,6 @@
     "eslint": "^10.0.3",
     "globals": "^17.4.0",
     "web-ext": "^10.0.0"
-  }
+  },
+  "packageManager": "yarn@4.19.0"
 }
