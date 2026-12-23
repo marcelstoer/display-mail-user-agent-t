@@ -204,21 +204,8 @@ dispMUA.searchIcon = (strUserAgent) =>
 
     if (dispMUA.getIcon() === "thunderbird.png")
     {
-      let re = /rv:(\d{1,3}\.\d)/g;
-      let arr = re.exec(lower);
-      let rv = 2;
-      if (arr) rv = Number(arr[1]);
-      re = /thunderbird[/ ]([0-9a-z.]+)/;
-      arr = re.exec(lower);
-      let tb = "thunderbird";
-      if (arr) {
-        let ver = arr[1];
-        if (ver.indexOf('a') > 0) tb = "daily";
-        else if (ver.indexOf('b') > 0) tb = "earlybird";
-        else if (rv >= 60) tb += "60";
-      }
-      tb += "-";
-      if (lower.indexOf("; linux") > -1)
+      let tb = "thunderbird-";
+      if ((lower.indexOf("(linux") > -1) || (lower.indexOf("; linux") > -1))
       {
         dispMUA.setIcon(tb + "linux.png");
       }
@@ -246,7 +233,7 @@ dispMUA.searchIcon = (strUserAgent) =>
     else if (dispMUA.getIcon() === "betterbird.png")
     {
       let tb = "betterbird-";
-      if (lower.indexOf("; linux") > -1)
+      if ((lower.indexOf("(linux") > -1) || (lower.indexOf("; linux") > -1))
       {
         dispMUA.setIcon(tb + "linux.png");
       }

@@ -1,6 +1,6 @@
 import {before, describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {dispMUA, UNKNOWN_ICON} from '../scripts/dispmua-common.js';
 
 function reset(headers = {}) {
@@ -277,6 +277,19 @@ describe('UA string smoke test (real DB)', () => {
     ["Microsoft Outlook, Build 17.0",                   "ms_outlook.png"],
     ["Apple Mail (16.0)",                               "apple_mail.png"],
     ["Thunderbird 115.8.1",                             "thunderbird.png"],
+    ["Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:91.0) Gecko/20100101 Thunderbird/91.5.0", "thunderbird-windows.png"],
+    ["Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Thunderbird/102.4.0", "thunderbird-linux.png"],
+    ["Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:78.0) Gecko/20100101 Thunderbird/78.9.0", "thunderbird-mac.png"],
+    ["Mozilla/5.0 (Windows NT 10.0; rv:60.0) Gecko/20100101 Thunderbird/60.0b1", "thunderbird-windows.png"],
+    ["Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101 Thunderbird/68.0a1", "thunderbird-linux.png"],
+    ["Thunderbird 2.0.0.24 (Linux)",                    "thunderbird-linux.png"],
+    ["Betterbird 102.4.0 (Windows)",                    "betterbird-windows.png"],
+    ["Betterbird 102.4.0",                              "betterbird.png"],
+    ["Betterbird (Linux)",                              "betterbird-linux.png"],
+    ["Mozilla Betterbird",                              "betterbird.png"],
+    ["Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101 Firefox/68.0 SeaMonkey/2.53.5", "seamonkey.png"],
+    ["Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:68.0) Gecko/20100101 Firefox/68.0", "thunderbird-windows.png"],
+    ["Mozilla/5.0 (Windows NT 10.0; rv:10.0) Gecko/20120101 Thunderbird/10.0 Postbox/3.0", "postbox.png"],
     ["The Bat! 10.5.2.1 (64-bit)",                      "the_bat.png"],
     ["Lotus Notes 9.0.1",                               "lotus_notes.png"],
     ["Postbox 7.0.56",                                  "postbox.png"],
@@ -287,6 +300,7 @@ describe('UA string smoke test (real DB)', () => {
     ["RoundCube Webmail/1.6.6",                         "roundcube.png"],
     ["SquirrelMail/1.4.22",                             "squirrelmail.png"],
     ["Horde Application Framework v5",                  "horde.png"],
+    ["http://www.spamcop.net/ v5.0",                    "spamcop.png"],
 
     // Programmatic / Libraries
     ["PHPMailer 6.8.0 (https://github.com/PHPMailer/PHPMailer)", "phpmailer.png"],
@@ -318,6 +332,19 @@ describe('UA string smoke test (real DB)', () => {
       // t.diagnostic(`icon=${dispMUA.getIcon() ?? 'none'}, found=${!!dispMUA.isFound()}`);
       assert.equal(dispMUA.isFound(), true);
       assert.equal(dispMUA.getIcon(), expectedIcon);
+      assert.ok(existsSync(new URL(`../content/48x48/${expectedIcon}`, import.meta.url)), `${expectedIcon} must exist`);
     });
   }
+});
+
+describe('Thunderbird links (real DB)', () => {
+  const db = JSON.parse(readFileSync(new URL('../content/dispmua-database.json', import.meta.url), 'utf8'));
+
+  it('no entry links to the outdated mozilla.com Thunderbird page', () => {
+    const outdated = Object.entries(db).flatMap(([section, entries]) =>
+      Object.entries(entries)
+        .filter(([, info]) => /mozilla\.com\/thunderbird/.test(info[1] ?? ''))
+        .map(([key]) => `${section}: ${key}`));
+    assert.deepEqual(outdated, []);
+  });
 });
